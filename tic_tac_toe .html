@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tic-tac-toe</title>
+
+    <style>
+        body{
+            background-color:rgb(138, 114, 83);
+            text-align: center;
+            
+        }
+        .container{
+            height: 70vh;
+             display:flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .game{
+            height: 60vmin;
+            width: 60vmin;
+            display:flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5vmin;
+        }
+        .box{
+            height: 18vmin;
+            width:18vmin;
+            border-radius: 1rem;
+            border: none;
+            font-size: 10vmin;
+            background-color: #ffffc7;
+            color: black;
+            
+        }
+        #reset{
+            border-radius: 1rem;
+            width: 16vmin;
+            height: 7vmin;
+            font-size: 4vmin;
+            background-color:bisque;
+        }#new{
+            border-radius: 1rem;
+            background-color: antiquewhite;
+            width:25vmin;
+            height:10vmin;
+            margin-top: 4vmin;
+            font-size: 20px;
+            
+            
+        }
+    
+    #msg {
+    display: none;
+    font-size: 30px;
+    color: white;
+    margin-top: 30px;
+}
+
+        
+    </style>
+</head>
+<body>
+    <h2 id="msg">congratulation you won!</h2>
+    <button id="new">New Game</button>
+    <h1>Tic-Tac-Toe Game</h1>
+    <div class="container">
+    
+    <div class="game">
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        <button class="box"> </button>
+        
+
+    </div>
+
+    </div>
+    <button id="reset">Reset </button>
+
+
+
+    <script>
+        let msg = document.querySelector("#msg");
+        let boxes=document.querySelectorAll(".box");
+        let reset_btn=document.querySelector("#reset");
+        let turno=true;
+        const winpatterns=[
+            [0,1,2],
+            [3,4,5],
+            [6,7,8],
+            [0,3,6],
+            [1,4,7],
+            [2,5,8],
+            [0,4,8],
+            [2,4,6]
+        ];
+        boxes.forEach((box)=>{
+            box.addEventListener("click",()=>{
+                console.log("box was clicked");
+                if(turno){
+                    box.innerText="O";
+                    turno=false;
+                }
+                else{
+                    box.innerText="X";
+                    turno=true;
+                }
+                 box.disabled=true;
+                 checkwinner();
+                 
+                 
+            });
+        
+        });
+        const checkwinner=() =>{
+            for(let pattern of winpatterns){
+                
+                    let pos1val=boxes[pattern[0]].innerText;
+                    let pos2val=boxes[pattern[1]].innerText;
+                    let pos3val=boxes[pattern[2]].innerText;
+            
+            if(pos1val !="" && pos2val !=""&& pos3val!=""){
+                if(pos1val === pos2val && pos2val === pos3val){
+                    console.log("winner",pos1val);
+                    showWinner(pos1val);
+                    return;
+        
+                }
+            }
+        
+        }
+        };
+        const showWinner = (winner) => {
+    msg.innerText = ` player ${winner}  win`;
+    
+     msg.style.display = "block";   
+    
+    disableBoxes();
+};
+const disableBoxes = () => {
+    boxes.forEach((box) => {
+        box.disabled = false;
+    });
+};
+
+
+const resetGame = () => {
+    turno = true;
+    msg.style.display = "none";
+
+    boxes.forEach((box) => {
+        box.innerText = "";
+        box.disabled = true;
+    });
+};
+
+reset_btn.addEventListener("click", resetGame);
+let new_btn = document.querySelector("#new");
+new_btn.addEventListener("click", resetGame);
+    </script>
+</body>
+</html> 
